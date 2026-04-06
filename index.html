@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App de Clima</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <button id="theme-toggle" class="theme-toggle" title="Cambiar tema">🌙</button>
+  <main class="container">
+    <h1>Clima local</h1>
+    <form id="weather-form" class="weather-form">
+      <label for="city-select">Ciudad</label>
+      <select id="city-select" required>
+        <option value="" disabled selected>Selecciona una ciudad</option>
+        <option value="Madrid">Madrid</option>
+        <option value="Barcelona">Barcelona</option>
+        <option value="Buenos Aires">Buenos Aires</option>
+        <option value="Ciudad de México">Ciudad de México</option>
+        <option value="Mérida, Yucatán">Mérida, Yucatán</option>
+        <option value="Londres">Londres</option>
+        <option value="Nueva York">Nueva York</option>
+      </select>
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p id="error-message" class="error-message"></p>
+    <p id="debug-message" class="debug-message"></p>
+
+    <section id="weather-result" class="weather-result hidden">
+      <h2 id="location-name"></h2>
+      <div class="weather-card">
+        <div>
+          <p class="weather-label">Temperatura</p>
+          <p id="temperature" class="weather-value"></p>
+        </div>
+        <div>
+          <p class="weather-label">Viento</p>
+          <p id="wind" class="weather-value"></p>
+        </div>
+        <div>
+          <p class="weather-label">Descripción</p>
+          <p class="weather-value weather-description">
+            <span id="weather-icon" class="weather-icon"></span>
+            <span id="description"></span>
+          </p>
+        </div>
+      </div>
+      <div class="weather-extra">
+        <div>
+          <p class="weather-label">Sensación térmica</p>
+          <p id="feels-like" class="weather-value"></p>
+        </div>
+        <div>
+          <p class="weather-label">Humedad</p>
+          <p id="humidity" class="weather-value"></p>
+        </div>
+        <div>
+          <p class="weather-label">Máx / Mín</p>
+          <p id="temperature-range" class="weather-value"></p>
+        </div>
+        <div>
+          <p class="weather-label">Prob. lluvia</p>
+          <p id="precipitation-probability" class="weather-value"></p>
+        </div>
+        <div>
+          <p class="weather-label">Amanecer</p>
+          <p id="sunrise" class="weather-value"></p>
+        </div>
+        <div>
+          <p class="weather-label">Atardecer</p>
+          <p id="sunset" class="weather-value"></p>
+        </div>
+      </div>
+      <p id="updated-at" class="weather-info"></p>
+      <p id="timezone" class="weather-info"></p>
+
+      <div class="hour-selector">
+        <label for="hour-slider">Selecciona hora del día</label>
+        <input type="range" id="hour-slider" min="0" max="23" value="12" step="1" />
+        <span id="selected-hour">12:00</span>
+        <div class="hour-marks">
+          <span>00:00</span>
+          <span>06:00</span>
+          <span>12:00</span>
+          <span>18:00</span>
+          <span>23:00</span>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <h3>Pronóstico 3 días</h3>
+        <div class="forecast-container">
+          <div class="forecast-card">
+            <p class="forecast-date" id="forecast-date-0"></p>
+            <p class="forecast-icon" id="forecast-icon-0"></p>
+            <p class="forecast-temp" id="forecast-temp-0"></p>
+            <p class="forecast-desc" id="forecast-desc-0"></p>
+          </div>
+          <div class="forecast-card">
+            <p class="forecast-date" id="forecast-date-1"></p>
+            <p class="forecast-icon" id="forecast-icon-1"></p>
+            <p class="forecast-temp" id="forecast-temp-1"></p>
+            <p class="forecast-desc" id="forecast-desc-1"></p>
+          </div>
+          <div class="forecast-card">
+            <p class="forecast-date" id="forecast-date-2"></p>
+            <p class="forecast-icon" id="forecast-icon-2"></p>
+            <p class="forecast-temp" id="forecast-temp-2"></p>
+            <p class="forecast-desc" id="forecast-desc-2"></p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="src/main.js" defer></script>
+</body>
+</html>
